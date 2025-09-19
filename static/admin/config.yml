@@ -1,0 +1,75 @@
+backend:
+  name: github
+  # REQUIRED: replace with your GitHub org/user and repo
+  repo: your-github-user-or-org/your-hugo-repo
+  branch: main
+
+  # If you're using a GitHub OAuth server for Decap (recommended for direct GitHub login),
+  # set these to your OAuth server URL and auth endpoint.
+  # Example uses the popular decap-github-oauth provider endpoints.
+  base_url: https://auth.example.com        # ← your OAuth server base URL
+  auth_endpoint: /auth                      # ← its auth endpoint path
+
+# Optional: enable draft/review flow via PRs
+publish_mode: editorial_workflow
+
+# Where uploaded media files are stored in the repo (Hugo will serve from /uploads)
+media_folder: "static/uploads"
+public_folder: "/uploads"
+
+# Useful slug settings
+slug:
+  encoding: "ascii"
+  clean_accents: true
+  sanitize_replacement: "-"
+
+# Front matter format for Hugo content files (YAML by default).
+# For TOML, uncomment the delimiter lines below and comment out 'format' if desired.
+# format: "frontmatter"
+# frontmatter_delimiter: ["+++", "+++"]   # ← use this for TOML front matter
+# frontmatter_delimiter: ["---", "---"]   # ← use this for YAML front matter
+
+collections:
+  # Blog posts (content/posts/*.md)
+  - name: "posts"
+    label: "Posts"
+    label_singular: "Post"
+    folder: "content/posts"
+    create: true
+    slug: "{{slug}}"
+    path: "{{slug}}/index"
+    extension: "md"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Date", name: "date", widget: "datetime" }
+      - { label: "Draft", name: "draft", widget: "boolean", default: true }
+      - { label: "Tags", name: "tags", widget: "list", required: false }
+      - { label: "Categories", name: "categories", widget: "list", required: false }
+      - { label: "Featured Image", name: "featured_image", widget: "image", required: false }
+      - { label: "Summary", name: "summary", widget: "text", required: false }
+      - { label: "Body", name: "body", widget: "markdown" }
+
+  # Standalone pages (e.g., content/about.md, content/contact.md)
+  - name: "pages"
+    label: "Pages"
+    files:
+      - label: "About"
+        name: "about"
+        file: "content/about.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Draft", name: "draft", widget: "boolean", default: false }
+          - { label: "Body", name: "body", widget: "markdown" }
+      - label: "Contact"
+        name: "contact"
+        file: "content/contact.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Draft", name: "draft", widget: "boolean", default: false }
+          - { label: "Body", name: "body", widget: "markdown" }
+
+# Optional: show Decap locally without committing (good for theme/content dev)
+# local_backend: true
+
+# Optional: site URL to help with media previews
+# site_url: "https://example.com"
